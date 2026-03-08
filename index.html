@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing Cards</title>
+  <style>
+    .pricing {
+      width: 300px;
+      margin: 10px;
+      background-color: #fff;
+      box-shadow: 0 0 10px #ccc;
+      padding: 20px;
+      text-align: left;
+      border-radius: 8px;
+    }
+
+    .pricing .title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 0;
+    }
+
+    .pricing .price {
+      font-size: 18px;
+      color: green;
+    }
+
+    .pricing .features {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .pricing .features li {
+      padding: 4px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .pricing .btn {
+      background: blue;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      margin-top: 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .pricing .btn:hover {
+      background: darkblue;
+    }
+
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      gap: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cards-container" class="cards-container"></div>
+
+  <script>
+    /**
+     * Composant Card réutilisable
+     * @param {Object} options
+     * @param {string} options.title - Titre du plan
+     * @param {string} options.price - Prix affiché (ex: "$9.99 /month")
+     * @param {string[]} options.features - Liste des fonctionnalités
+     * @param {string} [options.buttonText='Commencer'] - Texte du bouton
+     * @returns {HTMLElement} Élément DOM de la carte
+     */
+    function Card({ title, price, features, buttonText = 'Commencer' }) {
+      const div = document.createElement('div');
+      div.className = 'pricing';
+
+      const featuresList = features
+        .map(f => `<li>${escapeHtml(f)}</li>`)
+        .join('');
+
+      div.innerHTML = `
+        <h2 class="title">${escapeHtml(title)}</h2>
+        <p class="price">${escapeHtml(price)}</p>
+        <ul class="features">${featuresList}</ul>
+        <button class="btn">${escapeHtml(buttonText)}</button>
+      `;
+
+      return div;
+    }
+
+    function escapeHtml(text) {
+      const span = document.createElement('span');
+      span.textContent = text;
+      return span.innerHTML;
+    }
+
+    // Exemple d'utilisation : afficher plusieurs cartes
+    const container = document.getElementById('cards-container');
+
+    container.appendChild(Card({
+      title: 'Basic Plan',
+      price: '$9.99 /month',
+      features: ['1 GB Storage', 'Basic Support', 'All Core Features'],
+      buttonText: 'Start Trial'
+    }));
+
+    container.appendChild(Card({
+      title: 'Pro Plan',
+      price: '$19.99 /month',
+      features: ['10 GB Storage', 'Priority Support', 'Advanced Analytics', 'API Access'],
+      buttonText: 'Essayer'
+    }));
+
+    container.appendChild(Card({
+      title: 'Enterprise',
+      price: 'Sur devis',
+      features: ['Stockage illimité', 'Support 24/7', 'SLA dédié', 'Formation'],
+      buttonText: 'Nous contacter'
+    }));
+  </script>
+
+</body>
+</html>
